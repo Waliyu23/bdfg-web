@@ -23,6 +23,69 @@ export type NewsPhoto = {
 /** Sorted newest first. */
 export const news: NewsItem[] = [
   {
+    slug: "bdf-ghana-academy-russian-house-mou",
+    title:
+      "BDF Ghana and BDF Ghana Academy sign MoU with the Russian House",
+    date: "2026-11-29",
+    dateDisplay: "29 November 2026",
+    category: "International Cooperation",
+    summary:
+      "Better DREAM Foundation GH and BDF Ghana Academy have signed an MoU with the Russian House in Ghana to expand cooperation in education, scholarships, cultural exchange and public diplomacy.",
+    lede:
+      "Better DREAM Foundation GH (BDF Ghana), together with BDF Ghana Academy, has taken another step towards strengthening international cooperation through the signing of a Memorandum of Understanding (MoU) with the Russian House in Ghana.",
+    location: "Ghana",
+    image:
+      "/images/News/BDF%20Ghana%20Academy/Feature-image.jpeg",
+    imageAlt:
+      "BDF Ghana Academy and Russian House representatives at the MoU signing",
+    caption:
+      "BDF Ghana Academy and the Russian House in Ghana formalize their partnership",
+    gallery: [
+      {
+        src: "/images/News/BDF%20Ghana%20Academy/1.jpeg",
+        alt: "Representatives present at the partnership agreement",
+        caption: "Representatives at the partnership agreement",
+      },
+      {
+        src: "/images/News/BDF%20Ghana%20Academy/2.jpeg",
+        alt: "Partners reviewing the memorandum of understanding",
+        caption: "Partners reviewing the memorandum",
+      },
+      {
+        src: "/images/News/BDF%20Ghana%20Academy/3.jpeg",
+        alt: "Signing of the memorandum of understanding",
+        caption: "Signing the memorandum of understanding",
+      },
+      {
+        src: "/images/News/BDF%20Ghana%20Academy/4.jpeg",
+        alt: "BDF Ghana and Russian House representatives together",
+        caption: "Representatives celebrating the partnership",
+      },
+      {
+        src: "/images/News/BDF%20Ghana%20Academy/5.jpeg",
+        alt: "Participants at the MoU signing",
+        caption: "Participants at the agreement ceremony",
+      },
+      {
+        src: "/images/News/BDF%20Ghana%20Academy/6.jpeg",
+        alt: "A group photograph following the signing",
+        caption: "A group photograph following the signing",
+      },
+      {
+        src: "/images/News/BDF%20Ghana%20Academy/7.jpeg",
+        alt: "Partners concluding the memorandum ceremony",
+        caption: "The partnership concludes",
+      },
+    ],
+    paragraphs: [
+      "The agreement seeks to promote collaboration in educational training, scholarship opportunities, cultural exchange, and public diplomacy, creating avenues for mutual learning and stronger institutional relations between Ghana and Russia.",
+      "Through BDF Ghana Academy, the partnership is intended to broaden access to learning and international opportunities for young people. It also provides a platform for institutional exchange and the development of programmes that connect communities across borders.",
+      "The collaboration reflects BDF Ghana's continued commitment to empowering young people, expanding access to international opportunities, and fostering meaningful global partnerships.",
+      "Together, we look forward to building bridges of cooperation and creating opportunities that make a lasting impact.",
+      "Better Dream Foundation Ghana — Together, we can empower dreams and transform lives!",
+    ],
+  },
+  {
     slug: "international-public-diplomacy-contest-launch",
     title:
       "Better Dream Foundation Ghana launches International Public Diplomacy Contest",

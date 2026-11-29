@@ -174,7 +174,7 @@ export default async function NewsArticlePage({
             <div className="reveal max-w-2xl">
               <p className="eyebrow">Event photos</p>
               <h2 className="h2 mt-5 text-blue-900">
-                Moments from the launch
+                Highlights from the partnership
               </h2>
             </div>
             <PhotoGallery
