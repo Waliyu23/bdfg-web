@@ -40,18 +40,17 @@ const methods = [
   {
     title: "Mobile Money",
     items: [
-      "Network: to be confirmed by the secretariat",
-      "Merchant / number: to be confirmed",
-      "Account name: Better Dream Foundation Ghana",
+      "Mobile Money number: 0530524624",
+      "Account name: Better Dream Foundation Ghana LBG",
     ],
     note: "Momo is the fastest route for donors inside Ghana. Please use your name as the reference.",
   },
   {
     title: "Bank transfer",
     items: [
-      "Bank: to be confirmed by the secretariat",
-      "Account name: Better Dream Foundation Ghana",
-      "Account number / SWIFT: to be confirmed",
+      "Bank: CBG",
+      "Account number: 2629550640001",
+      "Account name: Better Dream Foundation Ghana LBG",
     ],
     note: "Best for larger and institutional gifts, and for international transfers.",
   },
@@ -173,23 +172,6 @@ export default function DonatePage() {
           <div className="reveal max-w-2xl">
             <p className="eyebrow">How to give</p>
             <h2 className="h2 mt-5 text-blue-900">Ways to donate</h2>
-          </div>
-          <div className="reveal mt-8 rounded-xl2 bg-gold-200/60 p-6">
-            <p className="max-w-3xl text-sm leading-relaxed text-blue-900">
-              <strong className="font-semibold">
-                Account details pending.
-              </strong>{" "}
-              The Mobile Money and bank details below are placeholders. Send the
-              Foundation&rsquo;s official account information to{" "}
-              <a
-                className="font-semibold underline decoration-2 underline-offset-2"
-                href={`mailto:${site.email}`}
-              >
-                {site.email}
-              </a>{" "}
-              and they will be published here. Until then, please contact the
-              secretariat directly to arrange a donation.
-            </p>
           </div>
           <div className="mt-8 grid gap-6 lg:grid-cols-3">
             {methods.map((method) => (
