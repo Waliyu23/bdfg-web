@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import Photo from "@/components/photo";
 import Link from "@/components/link";
 
 import ArrowRight from "@/components/arrow-right";
+import NewsImage from "@/components/news-image";
 import PageHero from "@/components/page-hero";
 import { news } from "@/lib/news";
 
@@ -33,11 +33,9 @@ export default function NewsIndexPage() {
               href={`/news/${featured.slug}`}
               className="group block overflow-hidden"
             >
-              <Photo
-                src={featured.image}
-                alt={featured.imageAlt}
-                width={1536}
-                height={1024}
+              <NewsImage
+                item={featured}
+                showWhole
                 priority
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="h-[240px] w-full object-cover transition-transform duration-700 group-hover:scale-[1.04] sm:h-[340px] lg:h-full"
@@ -86,11 +84,8 @@ export default function NewsIndexPage() {
                   href={`/news/${item.slug}`}
                   className="block overflow-hidden"
                 >
-                  <Photo
-                    src={item.image}
-                    alt={item.imageAlt}
-                    width={1536}
-                    height={1024}
+                  <NewsImage
+                    item={item}
                     sizes="(max-width: 768px) 100vw, 33vw"
                     className="h-44 w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
                   />

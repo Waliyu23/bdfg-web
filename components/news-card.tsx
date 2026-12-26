@@ -1,5 +1,5 @@
-import Photo from "@/components/photo";
 import Link from "@/components/link";
+import NewsImage from "@/components/news-image";
 
 import type { NewsItem } from "@/lib/news";
 
@@ -9,11 +9,8 @@ export default function NewsCard({ item }: { item: NewsItem }) {
       href={`/news/${item.slug}`}
       className="reveal group flex flex-col overflow-hidden rounded-xl2 border border-line bg-white shadow-card transition-shadow hover:shadow-lift"
     >
-      <Photo
-        src={item.image}
-        alt={item.imageAlt}
-        width={1536}
-        height={1024}
+      <NewsImage
+        item={item}
         sizes="(max-width: 768px) 100vw, 33vw"
         className="h-44 w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
       />

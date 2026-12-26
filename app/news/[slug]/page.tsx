@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import Photo from "@/components/photo";
 import Link from "@/components/link";
 import { notFound } from "next/navigation";
 
+import ArrowRight from "@/components/arrow-right";
 import CtaBand from "@/components/cta-band";
 import NewsCard from "@/components/news-card";
+import NewsImage from "@/components/news-image";
 import PageHero from "@/components/page-hero";
 import PhotoGallery from "@/components/photo-gallery";
 import { getNewsItem, getRelatedNews, news } from "@/lib/news";
@@ -69,12 +70,46 @@ export default async function NewsArticlePage({
     publisher: { "@type": "NGO", name: site.name },
   };
 
+  const eventJsonLd = item.event && {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    name: item.title,
+    description: item.summary,
+    startDate: item.event.start,
+    eventStatus: "https://schema.org/EventScheduled",
+    eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+    location: {
+      "@type": "Place",
+      name: item.event.venue,
+      address: { "@type": "PostalAddress", addressCountry: "GH" },
+    },
+    organizer: { "@type": "NGO", name: site.name, url: site.url },
+  };
+
+  const ctaLink = item.cta && (
+    <a
+      href={item.cta.href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="btn-gold"
+    >
+      {item.cta.label}
+      <ArrowRight />
+    </a>
+  );
+
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
+      {eventJsonLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(eventJsonLd) }}
+        />
+      )}
 
       <PageHero
         eyebrow={item.category}
@@ -87,14 +122,16 @@ export default async function NewsArticlePage({
       <section className="pt-12 sm:pt-16">
         <div className="shell">
           <figure className="reveal overflow-hidden rounded-xl2 shadow-card">
-            <Photo
-              src={item.image}
-              alt={item.imageAlt}
-              width={1536}
-              height={1024}
+            <NewsImage
+              item={item}
+              showWhole
               priority
               sizes="(max-width: 1200px) 100vw, 1140px"
-              className="h-[240px] w-full object-cover sm:h-[400px] lg:h-[460px]"
+              className={
+                item.imageFit === "contain"
+                  ? "h-[460px] w-full sm:h-[600px] lg:h-[680px]"
+                  : "h-[240px] w-full object-cover sm:h-[400px] lg:h-[460px]"
+              }
             />
             {item.caption && (
               <figcaption className="border-t border-line bg-white px-5 py-3 text-xs text-ink/50">
@@ -123,15 +160,28 @@ export default async function NewsArticlePage({
                 </dt>
                 <dd className="mt-1 text-ink/75">{item.category}</dd>
               </div>
+              {item.event && (
+                <div>
+                  <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-ink/45">
+                    Event date
+                  </dt>
+                  <dd className="mt-1 text-ink/75">
+                    <time dateTime={item.event.start}>
+                      {item.event.dateDisplay}, {item.event.timeDisplay}
+                    </time>
+                  </dd>
+                </div>
+              )}
               {item.location && (
                 <div>
                   <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-ink/45">
-                    Location
+                    {item.event ? "Venue" : "Location"}
                   </dt>
                   <dd className="mt-1 text-ink/75">{item.location}</dd>
                 </div>
               )}
             </dl>
+            {ctaLink && <div className="mt-8">{ctaLink}</div>}
             <Link href="/news" className="link-underline mt-8">
               All news &amp; stories
             </Link>
@@ -151,6 +201,50 @@ export default async function NewsArticlePage({
                 </p>
               ))}
             </div>
+
+            {item.event && (
+              <section
+                aria-labelledby="event-details"
+                className="mt-10 rounded-xl2 bg-blue-800 p-7 text-white sm:p-8"
+              >
+                <h2
+                  id="event-details"
+                  className="text-xs font-semibold uppercase tracking-[0.16em] text-gold-300"
+                >
+                  Event details
+                </h2>
+                <dl className="mt-5 grid gap-5 sm:grid-cols-3">
+                  <div>
+                    <dt className="text-xs uppercase tracking-[0.12em] text-white/55">
+                      Date
+                    </dt>
+                    <dd className="mt-1 font-display text-lg leading-snug">
+                      <time dateTime={item.event.start}>
+                        {item.event.dateDisplay}
+                      </time>
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="text-xs uppercase tracking-[0.12em] text-white/55">
+                      Time
+                    </dt>
+                    <dd className="mt-1 font-display text-lg leading-snug">
+                      {item.event.timeDisplay}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="text-xs uppercase tracking-[0.12em] text-white/55">
+                      Venue
+                    </dt>
+                    <dd className="mt-1 font-display text-lg leading-snug">
+                      {item.event.venue}
+                    </dd>
+                  </div>
+                </dl>
+                {ctaLink && <div className="mt-7">{ctaLink}</div>}
+              </section>
+            )}
+            {!item.event && ctaLink && <div className="mt-10">{ctaLink}</div>}
 
             <div className="mt-10 rounded-xl2 border-l-4 border-gold-400 bg-gold-50 p-6">
               <p className="text-sm leading-relaxed text-ink/75">

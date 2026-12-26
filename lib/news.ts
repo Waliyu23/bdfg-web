@@ -10,8 +10,27 @@ export type NewsItem = {
   image: string;
   imageAlt: string;
   caption: string;
+  /**
+   * "contain" for flyers and other portrait images: large layouts show the
+   * whole image instead of cropping it to fill a wide frame.
+   */
+  imageFit?: "cover" | "contain";
+  /** CSS object-position used where the image is cropped, e.g. "center 38%". */
+  imagePosition?: string;
+  /** For announcements of an upcoming event. */
+  event?: NewsEvent;
+  /** A call-to-action button shown on the article, e.g. a registration link. */
+  cta?: { label: string; href: string };
   gallery?: NewsPhoto[];
   paragraphs: string[];
+};
+
+export type NewsEvent = {
+  /** ISO 8601 start time with time zone, e.g. "2027-01-15T10:00:00Z". */
+  start: string;
+  dateDisplay: string;
+  timeDisplay: string;
+  venue: string;
 };
 
 export type NewsPhoto = {
@@ -22,6 +41,41 @@ export type NewsPhoto = {
 
 /** Sorted newest first. */
 export const news: NewsItem[] = [
+  {
+    slug: "ghana-youth-forum-2027",
+    title: "Better Dream Foundation Ghana announces the Ghana Youth Forum 2027",
+    date: "2026-12-26",
+    dateDisplay: "26 December 2026",
+    category: "Women & Youth Empowerment",
+    summary:
+      "The Ghana Youth Forum 2027 meets on Friday, 15 January 2027 at the West End University Auditorium, bringing young people together on skills, enterprise and civic participation as Ghana approaches its 70th year of independence.",
+    lede:
+      "Better Dream Foundation Ghana is pleased to announce the Ghana Youth Forum 2027. Under the theme “From Declarations to Livelihoods: Turning Ghana’s 70th Year into Skills, Enterprise, and Civic Power,” the forum will create a platform for meaningful dialogue, youth engagement, skills development, entrepreneurship and active civic participation.",
+    location: "West End University Auditorium",
+    image: "/images/News/forum.jpeg",
+    imageAlt:
+      "Ghana Youth Forum 2027 flyer: theme, date, venue and time of the forum",
+    caption: "Ghana Youth Forum 2027",
+    imageFit: "contain",
+    imagePosition: "center 38%",
+    event: {
+      start: "2027-01-15T10:00:00Z",
+      dateDisplay: "Friday, 15 January 2027",
+      timeDisplay: "10:00 AM GMT",
+      venue: "West End University Auditorium",
+    },
+    cta: {
+      label: "Apply online",
+      href: "https://polite-meerkat-ba0322.netlify.app",
+    },
+    paragraphs: [
+      "As Ghana approaches the 70th anniversary of its independence, the forum is an important opportunity to reflect on how young people can move beyond declarations and become active contributors to national development through innovation, enterprise, leadership and practical solutions.",
+      "The forum is intended to become a lasting platform for youth activities and for civil society discussion. Youth organizers from all political parties will take part and will form part of the committee for the forum.",
+      "The platform will be used for Ghana Youth Forum activities, and membership registration will open after the forum on 15 January 2027.",
+      "We invite young people, stakeholders, entrepreneurs, development advocates and all other interested participants to be part of this important conversation. Together, let us transform ideas into opportunities and empower young people to shape Ghana’s future.",
+      "Better Dream Foundation Ghana: Building Dreams. Empowering Generations.",
+    ],
+  },
   {
     slug: "bdf-ghana-academy-russian-house-mou",
     title:
